@@ -128,7 +128,7 @@ getLayout().updateWidget(identifer, (item, meta) -> {
 
 ### An completed example
 
-Lets makes the `@` to be our dynamically added widget.
+Let's make the `@` to be our dynamically added widget.
 
 ```java
 getLayout().addWidget("@", new ItemStack(Material.PAPER))
