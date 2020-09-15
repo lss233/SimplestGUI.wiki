@@ -126,7 +126,7 @@ getLayout().updateWidget(identifer, (item, meta) -> {
 });
 ```
 
-### An completed example
+### A completed example
 
 Let's make the `@` to be our dynamically added widget.
 
