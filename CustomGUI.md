@@ -11,7 +11,7 @@ public class ConfirmDialogGUI extends CustomGui{
 
     @Override
     protected void onClosed() {
-
+        player.sendMessage("Smart move, boy.");
     }
 }
 ```
@@ -33,7 +33,7 @@ ui:
   confirm:
     title: "§6Confirmation"
     layout:
-     - '#########'
+     - '####@####'
      - ' y     n '
      - '#########'
     callbacks:
@@ -94,3 +94,48 @@ We use `on(String, BiComsumer<Player, ClickType>)` to perform actions when the p
         });
 ```
 You can use `ClickType` to perform different action in various situation.
+
+##  Changing the layout Dynamically
+
+There are times we can't just define all the components inside the `ConfigurationSection`.   
+
+But, it is ok. All we need is to modify the `GuiLayout` before our GUI is being present to the players.
+
+### Add a widget
+
+```java
+getLayout().addWidget(identifier, itemstack);
+```
+
+This method adds an widget just like `ConfigurationSection` we the previous written.  
+
+There is one thing to keep in mind that the `identifier` must be a one char `String`, otherwise it might likely not to work.
+
+### Update variables
+
+If you have the same variable name but with different values on various widgets.   
+
+You can just using `getLayout().updateWidget(identifier, variables)` to update them.
+
+### Update ItemMeta
+
+```java
+getLayout().updateWidget(identifer, (item, meta) -> {
+    meta.setDisplayName("How about this?");
+    meta.setLore(Arrays.asList("What", "about", "now?"));
+});
+```
+
+### An completed example
+
+Lets makes the `@` to be our dynamically added widget.
+
+```java
+getLayout().addWidget("@", new ItemStack(Material.PAPER))
+    .updateWidget("@", (item, meta) -> {
+        meta.setDisplayName(ChatColor.RED + "Curse");
+        meta.setLore(Collections.singletonList(ChatColor.GREY + "Hey, {me}. What's your choice?"));
+    })
+    .updateWidget("@", Collections.singletonMap("me", player.getName()));
+```
+
